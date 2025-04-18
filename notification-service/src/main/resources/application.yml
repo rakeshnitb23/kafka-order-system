@@ -1,0 +1,66 @@
+# Notification Service Configuration
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: notification-service
+  
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: notification-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+      enable-auto-commit: false
+      max-poll-records: 10
+      properties:
+        schema.registry.url: ${SCHEMA_REGISTRY_URL:http://localhost:8081}
+        specific.avro.reader: true
+        
+    listener:
+      ack-mode: manual_immediate
+
+# Kafka Topics
+kafka:
+  topics:
+    order-created: order-created-events
+    order-created-dlq: order-created-events-dlq
+
+# Retry Configuration
+notification:
+  retry:
+    max-attempts: 3
+    initial-delay: 1000
+    max-delay: 30000
+    multiplier: 2.0
+
+# Management and Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: always
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+# Application Info
+info:
+  app:
+    name: "@project.name@"
+    version: "@project.version@"
+    description: "Notification Service for Kafka Event-Driven Architecture"
+
+# Logging
+logging:
+  level:
+    com.kafka.notifications: DEBUG
+    org.springframework.kafka: INFO
+    org.apache.kafka: WARN
