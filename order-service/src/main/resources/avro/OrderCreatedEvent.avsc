@@ -1,0 +1,57 @@
+{
+  "type": "record",
+  "name": "OrderCreatedEvent",
+  "namespace": "com.kafka.events",
+  "fields": [
+    {
+      "name": "orderId",
+      "type": "string",
+      "doc": "Unique identifier for the order"
+    },
+    {
+      "name": "customerId",
+      "type": "string",
+      "doc": "Customer who placed the order"
+    },
+    {
+      "name": "productId",
+      "type": "string",
+      "doc": "Product being ordered"
+    },
+    {
+      "name": "quantity",
+      "type": "int",
+      "doc": "Quantity of the product"
+    },
+    {
+      "name": "price",
+      "type": "double",
+      "doc": "Price per unit"
+    },
+    {
+      "name": "totalAmount",
+      "type": "double",
+      "doc": "Total amount for the order"
+    },
+    {
+      "name": "orderStatus",
+      "type": "string",
+      "doc": "Current status of the order"
+    },
+    {
+      "name": "createdAt",
+      "type": "long",
+      "doc": "Timestamp when order was created"
+    },
+    {
+      "name": "eventId",
+      "type": "string",
+      "doc": "Unique identifier for this event"
+    },
+    {
+      "name": "eventTimestamp",
+      "type": "long",
+      "doc": "Timestamp when event was generated"
+    }
+  ]
+}
